@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieDY – Netflix Style</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="left">
+      <div class="logo">MovieDY</div>
+      <ul class="menu" id="mainMenu">
+        <li><a href="#home" data-view="home" class="active">Home</a></li>
+        <li><a href="#" data-view="series">TV Shows</a></li>
+        <li><a href="#" data-view="movies">Movies</a></li>
+        <li><a href="#" data-view="new">New & Popular</a></li>
+        <li><a href="#" data-view="mylist">My List</a></li>
+        <li class="genre-dd">
+          <button id="genreBtn">Genres ▾</button>
+          <div class="genre-panel" id="genrePanel"></div>
+        </li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="Search titles..." />
+      </div>
+      <div class="avatar" title="Profile"></div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-media">
+      <video id="heroVideo" muted loop playsinline></video>
+      <div class="hero-fallback"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">TOP 10</div>
+      <h1 id="heroTitle">Featured Title</h1>
+      <p id="heroDesc">Description...</p>
+      <div class="hero-tags" id="heroTags"></div>
+      <div class="hero-actions">
+        <button class="btn btn-play" id="heroPlay">▶ Play</button>
+        <button class="btn btn-info" id="heroInfo">ℹ More Info</button>
+        <button class="btn btn-sound" id="heroSound" aria-pressed="true">🔇</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="sections">
+    <section class="row"><h2>Trending Now</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="trending">❮</button>
+        <div class="carousel" id="trending"></div>
+        <button class="ctrl right" data-target="trending">❯</button>
+      </div>
+    </section>
+
+    <section class="row"><h2>Top 10 Movies Today</h2>
+      <div class="carousel-wrap numbers">
+        <div class="carousel" id="top10Movies"></div>
+      </div>
+    </section>
+
+    <section class="row"><h2>Top 10 Series Today</h2>
+      <div class="carousel-wrap numbers">
+        <div class="carousel" id="top10Series"></div>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Action"><h2>Action</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="action">❮</button>
+        <div class="carousel" id="action"></div>
+        <button class="ctrl right" data-target="action">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Animation"><h2>Animation</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="animation">❮</button>
+        <div class="carousel" id="animation"></div>
+        <button class="ctrl right" data-target="animation">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Drama"><h2>Drama</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="drama">❮</button>
+        <div class="carousel" id="drama"></div>
+        <button class="ctrl right" data-target="drama">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Sci‑Fi"><h2>Sci‑Fi</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="scifi">❮</button>
+        <div class="carousel" id="scifi"></div>
+        <button class="ctrl right" data-target="scifi">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Comedy"><h2>Comedy</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="comedy">❮</button>
+        <div class="carousel" id="comedy"></div>
+        <button class="ctrl right" data-target="comedy">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Horror"><h2>Horror</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="horror">❮</button>
+        <div class="carousel" id="horror"></div>
+        <button class="ctrl right" data-target="horror">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Romance"><h2>Romance</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="romance">❮</button>
+        <div class="carousel" id="romance"></div>
+        <button class="ctrl right" data-target="romance">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Thriller"><h2>Thriller</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="thriller">❮</button>
+        <div class="carousel" id="thriller"></div>
+        <button class="ctrl right" data-target="thriller">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Documentary"><h2>Documentary</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="documentary">❮</button>
+        <div class="carousel" id="documentary"></div>
+        <button class="ctrl right" data-target="documentary">❯</button>
+      </div>
+    </section>
+
+    <section class="row" data-genre="Kids"><h2>Kids</h2>
+      <div class="carousel-wrap">
+        <button class="ctrl left" data-target="kids">❮</button>
+        <div class="carousel" id="kids"></div>
+        <button class="ctrl right" data-target="kids">❯</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="trailerModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      <video id="videoPlayer" controls playsinline></video>
+      <div class="film-details" id="filmDetails"></div>
+      <div class="modal-actions">
+        <button id="addToList" class="btn btn-outline">＋ My List</button>
+        <button id="fullscreenBtn" class="btn btn-outline">⛶ Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
